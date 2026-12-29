@@ -143,5 +143,16 @@
    "tracks": 11,
    "label": "Rex Orange County"
   }
+ },
+ "luv is rage 2::lil uzi vert": {
+  "source": "deezer: Luv Is Rage 2",
+  "url": "https://cdn-images.dzcdn.net/images/cover/5786e1b86286cc386722ae62a4f3e6f1/1000x1000-000000-80-0-0.jpg",
+  "meta": {
+   "year": "2017",
+   "genre": "Rap/Hip Hop",
+   "length": "56:13",
+   "tracks": 16,
+   "label": "Generation Now/Atlantic"
+  }
  }
 }
