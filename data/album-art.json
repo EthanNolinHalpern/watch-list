@@ -4,8 +4,12 @@
   "url": "https://cdn-images.dzcdn.net/images/cover/7bb834c5a9024844641b7ffe1ce297ef/1000x1000-000000-80-0-0.jpg",
   "meta": {
    "year": "2025",
-   "genre": "R&B",
-   "length": "51:41",
+   "genre": [
+    "R&B",
+    "Neo Soul",
+    "Gospel"
+   ],
+   "length": "51:44",
    "tracks": 12,
    "label": "Republic Records"
   }
@@ -15,7 +19,10 @@
   "url": "https://cdn-images.dzcdn.net/images/cover/6dfa4ea965a74b93870a85daa74b7ca3/1000x1000-000000-80-0-0.jpg",
   "meta": {
    "year": "2024",
-   "genre": "Alternative",
+   "genre": [
+    "Pop",
+    "Soft Rock"
+   ],
    "length": "38:02",
    "tracks": 11,
    "label": "Clairo"
@@ -26,8 +33,11 @@
   "url": "https://cdn-images.dzcdn.net/images/cover/f1493bd82fb7763b9ea825366518d728/1000x1000-000000-80-0-0.jpg",
   "meta": {
    "year": "2025",
-   "genre": "Alternative",
-   "length": "37:26",
+   "genre": [
+    "Alternative R&B",
+    "Indie Pop"
+   ],
+   "length": "37:33",
    "tracks": 14,
    "label": "Columbia"
   }
@@ -60,7 +70,7 @@
   "meta": {
    "year": "2018",
    "genre": "Alternative",
-   "length": "71:16",
+   "length": "1:11:17",
    "tracks": 10,
    "label": "Matador"
   }
@@ -81,8 +91,11 @@
   "url": "https://cdn-images.dzcdn.net/images/cover/57dd4754a69acaaf3a8a82f7fd1b8ad3/1000x1000-000000-80-0-0.jpg",
   "meta": {
    "year": "1994",
-   "genre": "Rock",
-   "length": "56:53",
+   "genre": [
+    "Alternative Rock",
+    "Folk Rock"
+   ],
+   "length": "51:52",
    "tracks": 11,
    "label": "Columbia/Legacy"
   }

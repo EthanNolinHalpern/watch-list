@@ -34,7 +34,7 @@ export const fold = s => foldMap(s).text
 function entry(mode, item, order) {
   const title = fold(item.title)
   const people = mode === 'films' ? item.meta?.directors ?? [] : [item.by]
-  const genres = [item.meta?.genres, item.meta?.genre, item.review?.metadata?.genre].flat()
+  const genres = [item.meta?.genres, item.meta?.genre].flat()
   const rest = fold([...people, item.year || item.meta?.year, ...genres].filter(Boolean).join(' '))
   return {
     id: `${mode}:${order}`,

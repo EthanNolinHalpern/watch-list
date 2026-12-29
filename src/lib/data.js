@@ -1,6 +1,6 @@
 // Parse the plaintext lists (data/*.txt) into one unified shape per mode:
 // sections: [{ year, items }] in file order (oldest section first, newest last)
-// item: { title, subtitle, subtitleParts, rating, done, cover, review }
+// item: { title, subtitle, subtitleParts, rating, done, cover, topSongs? }
 
 // [x] done, [ ] queued, [0] currently in progress
 const LINE_RE = /^- \[(x|0| )\] (.+)$/i
@@ -101,15 +101,33 @@ const normalize = s =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 
+const titleCreatorKey = (title, creator) => `${normalize(title)}::${normalize(creator)}`
+
+function parseTopSongs(text) {
+  const albums = new Map()
+  let songs = null
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim()
+    if (line.startsWith('## ')) {
+      const [title, artist] = line.slice(3).split('|').map(part => part.trim())
+      songs = title && artist ? [] : null
+      if (songs) albums.set(titleCreatorKey(title, artist), songs)
+    } else if (line.startsWith('- ') && songs && songs.length < 3) {
+      songs.push(line.slice(2).trim())
+    }
+  }
+  return albums
+}
+
 export async function loadAll() {
-  const [moviesTxt, booksTxt, albumsTxt, posters, albumArt, bookArt, reviews] = await Promise.all([
+  const [moviesTxt, booksTxt, albumsTxt, posters, albumArt, bookArt, topSongsTxt] = await Promise.all([
     fetchText('data/movies.txt'),
     fetchText('data/books.txt'),
     fetchText('data/albums.txt'),
     fetchJson('data/posters.json', {}),
     fetchJson('data/album-art.json', {}),
     fetchJson('data/book-art.json', {}),
-    fetchJson('data/album-reviews.json', []),
+    fetchText('data/album-top-songs.txt').catch(() => ''),
   ])
 
   const movieSections = parseSections(moviesTxt, parseMovieLine)
@@ -130,12 +148,11 @@ export async function loadAll() {
   const albumSections = parseSections(albumsTxt, l => parsePipedLine(l, 'albums'))
 
   // fetched art wins; a local file: entry is the manual override/fallback
-  const artKey = i => `${normalize(i.title)}::${normalize(i.by)}`
   const apply = (sections, art) => {
     for (const s of sections) {
       for (const i of s.items) {
         i.logged = s.year
-        const a = art[artKey(i)]
+        const a = art[titleCreatorKey(i.title, i.by)]
         i.cover = a?.url ?? i.cover
         i.meta = a?.meta ?? {}
         i.year = i.year || i.meta.year || ''
@@ -147,14 +164,11 @@ export async function loadAll() {
   apply(bookSections, bookArt)
   apply(albumSections, albumArt)
 
-  const reviewMap = new Map()
-  for (const r of Array.isArray(reviews) ? reviews : []) {
-    reviewMap.set(`${normalize(r.title)}::${normalize(r.artist)}`, r)
-  }
+  const topSongs = parseTopSongs(topSongsTxt)
   for (const s of albumSections) {
     for (const item of s.items) {
       if (!item.done) continue
-      item.review = reviewMap.get(`${normalize(item.title)}::${normalize(item.by)}`) || null
+      item.topSongs = topSongs.get(titleCreatorKey(item.title, item.by)) ?? []
     }
   }
 

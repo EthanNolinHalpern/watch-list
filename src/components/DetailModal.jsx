@@ -6,14 +6,6 @@ import { ratingColor, formatRating, titleHue } from '../lib/data.js'
 import useScrollLock from '../lib/useScrollLock.js'
 import Byline from './Byline.jsx'
 
-function labelize(key) {
-  return key
-    .replace(/([A-Z])/g, ' $1')
-    .replace(/[_-]+/g, ' ')
-    .trim()
-    .replace(/\b\w/g, c => c.toUpperCase())
-}
-
 function clean(value) {
   if (Array.isArray(value)) return value.filter(Boolean).join(', ')
   return value == null ? '' : String(value).trim()
@@ -21,32 +13,17 @@ function clean(value) {
 
 function metaRows(item) {
   const fetched = item.meta ?? {}
-  const review = item.review
-  let rows
-  if (review) {
-    const extra = review.metadata && typeof review.metadata === 'object' ? { ...review.metadata } : {}
-    rows = [
-      ['Genre', extra.genre ?? review.genre ?? fetched.genre],
-      ['Year', extra.releaseYear ?? extra.year ?? review.releaseYear ?? item.year],
-      ['Length', extra.length ?? review.length ?? fetched.length],
-      ['Tracks', fetched.tracks],
-      ['Label', fetched.label],
-    ]
-    for (const k of ['genre', 'releaseYear', 'year', 'length', 'label', 'sourceUrl']) delete extra[k]
-    for (const [k, v] of Object.entries(extra)) rows.push([labelize(k), v])
-  } else {
-    rows = [
-      ['Year', fetched.year ?? item.year],
-      ['Director', fetched.directors],
-      ['Runtime', fetched.runtime && `${fetched.runtime} min`],
-      ['Genre', fetched.genres ?? fetched.genre],
-      ['Pages', fetched.pages],
-      ['Subjects', fetched.subjects],
-      ['Length', fetched.length],
-      ['Tracks', fetched.tracks],
-      ['Label', fetched.label],
-    ]
-  }
+  const rows = [
+    ['Year', fetched.year ?? item.year],
+    ['Director', fetched.directors],
+    ['Runtime', fetched.runtime && `${fetched.runtime} min`],
+    ['Genre', fetched.genres ?? fetched.genre],
+    ['Pages', fetched.pages],
+    ['Subjects', fetched.subjects],
+    ['Length', fetched.length],
+    ['Tracks', fetched.tracks],
+    ['Label', fetched.label],
+  ]
   return rows.map(([label, v]) => [label, clean(v)]).filter(([, v]) => v)
 }
 
@@ -142,18 +119,14 @@ export default function DetailModal({ item, onClose }) {
               )}
             </div>
 
-            {item.review?.summary && (
-              <p className="mt-4 text-[15px] leading-relaxed text-ink/90">{item.review.summary}</p>
-            )}
-
-            {Array.isArray(item.review?.topSongs) && item.review.topSongs.length > 0 && (
+            {!!item.topSongs?.length && (
               <div className="mt-5">
                 <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-dim">
                   Top three songs
                 </h3>
                 <ol className="mt-2 flex flex-col gap-1.5">
-                  {item.review.topSongs.slice(0, 3).map((song, i) => (
-                    <li key={song} className="flex items-center gap-2.5 text-sm">
+                  {item.topSongs.map((song, i) => (
+                    <li key={i} className="flex items-center gap-2.5 text-sm">
                       <span className="w-4 text-right font-extrabold text-accent">{i + 1}</span>
                       <span className="font-medium">{song}</span>
                     </li>
