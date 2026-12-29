@@ -1,7 +1,8 @@
-# watch-list
-George's movie/show watch list (who needs letterboxd anyways?)
+# ENH Archive
 
-[https://georgevassilakis.github.io/watch-list/](https://ethannolinhalpern.github.io/watch-list/)
+Ethan's film, book, and music archive.
+
+[Visit ENH Archive](https://ethannolinhalpern.github.io/watch-list/)
 
 ## Add an album's top songs
 

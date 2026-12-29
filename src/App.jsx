@@ -145,7 +145,7 @@ export default function App() {
       <header className="fixed inset-x-0 top-1.5 z-40 border-b-2 border-ink bg-ground">
         <div className="mx-auto flex h-12 max-w-3xl items-center justify-between px-5">
           <span className="text-sm font-extrabold uppercase tracking-[0.08em]">
-            GV<span className="text-accent">/</span>Archive
+            <span className="text-accent">ENH</span> Archive
           </span>
           <nav className="flex items-center gap-5">
             {MODES.map(m => (
