@@ -5226,5 +5226,20 @@
     "science fiction film"
    ]
   }
+ },
+ "The Terminal": {
+  "page": "The Terminal",
+  "url": "https://upload.wikimedia.org/wikipedia/en/8/86/Movie_poster_the_terminal.jpg",
+  "meta": {
+   "year": "2004",
+   "runtime": 128,
+   "directors": [
+    "Steven Spielberg"
+   ],
+   "genres": [
+    "tragicomedy",
+    "drama film"
+   ]
+  }
  }
 }
