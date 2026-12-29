@@ -5299,5 +5299,20 @@
     "adventure film"
    ]
   }
+ },
+ "Spider-Man: Beyond the Spider-Verse": {
+  "page": "Spider-Man: Beyond the Spider-Verse",
+  "url": "https://upload.wikimedia.org/wikipedia/en/0/0f/Spider-Man_Beyond_the_Spider-Verse_poster.jpg",
+  "meta": {
+   "year": "2024",
+   "directors": [
+    "Bob Persichetti",
+    "Justin K. Thompson"
+   ],
+   "genres": [
+    "action film",
+    "adventure film"
+   ]
+  }
  }
 }
