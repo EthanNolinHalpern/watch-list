@@ -5241,5 +5241,63 @@
     "drama film"
    ]
   }
+ },
+ "Clayface": {
+  "page": "Clayface (film)",
+  "url": "https://upload.wikimedia.org/wikipedia/en/4/4f/Clayface_%28film%29_poster.jpg",
+  "meta": {
+   "year": "2026",
+   "runtime": 108,
+   "directors": [
+    "James Watkins"
+   ],
+   "genres": [
+    "body horror film"
+   ]
+  }
+ },
+ "Harry Potter and the Half-Blood Prince": {
+  "page": "Harry Potter and the Half-Blood Prince (film)",
+  "url": "https://upload.wikimedia.org/wikipedia/en/3/3f/Harry_Potter_and_the_Half-Blood_Prince_poster.jpg",
+  "meta": {
+   "year": "2009",
+   "runtime": 147,
+   "directors": [
+    "David Yates"
+   ],
+   "genres": [
+    "fantasy film"
+   ]
+  }
+ },
+ "The Hunger Games: Sunrise on the Reaping": {
+  "page": "The Hunger Games: Sunrise on the Reaping",
+  "url": "https://upload.wikimedia.org/wikipedia/en/d/da/The_Hunger_Games_-_Sunrise_on_the_Reaping_poster.jpg",
+  "meta": {
+   "year": "2026",
+   "runtime": 158,
+   "directors": [
+    "Francis Lawrence"
+   ],
+   "genres": [
+    "drama film",
+    "action film"
+   ]
+  }
+ },
+ "Harry Potter and the Deathly Hallows: Part 2": {
+  "page": "Harry Potter and the Deathly Hallows – Part 2",
+  "url": "https://upload.wikimedia.org/wikipedia/en/d/df/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2.jpg",
+  "meta": {
+   "year": "2011",
+   "runtime": 130,
+   "directors": [
+    "David Yates"
+   ],
+   "genres": [
+    "fantasy film",
+    "adventure film"
+   ]
+  }
  }
 }
