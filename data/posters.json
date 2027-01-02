@@ -5314,5 +5314,20 @@
     "adventure film"
    ]
   }
+ },
+ "Harry Potter and the Prisoner of Azkaban - 8.6": {
+  "page": "Harry Potter and the Prisoner of Azkaban (film)",
+  "url": "https://upload.wikimedia.org/wikipedia/en/1/18/Harry_Potter_and_the_Prisoner_of_Azkaban_film_poster.jpg",
+  "meta": {
+   "year": "2004",
+   "runtime": 141,
+   "directors": [
+    "Alfonso Cuarón"
+   ],
+   "genres": [
+    "fantasy film",
+    "children's film"
+   ]
+  }
  }
 }
